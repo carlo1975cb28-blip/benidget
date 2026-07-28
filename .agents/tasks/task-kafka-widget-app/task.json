@@ -1,0 +1,14 @@
+{
+  "task_id": "task-kafka-widget-app",
+  "task_description": "Create a complete macOS widget application using Swift/SwiftUI and WidgetKit that displays customizable images and Franz Kafka quotes, updating every 10 minutes. The app includes a main application for customization settings and a widget extension for the desktop widget.",
+  "status": "completed",
+  "feature_order": ["FEAT-001"],
+  "blocked_reason": null,
+  "verification": {
+    "build": "pass",
+    "tests": "pass",
+    "test_quality": "skipped",
+    "docker_build": "skipped",
+    "summary": "swift build passes cleanly for shared code. All review issues resolved. v2 review approved. macOS-specific code uses #if canImport guards correctly. 37 Kafka quotes, 10-minute updates, 3 widget sizes, full customization UI, image downscaling, WidgetCenter reload on settings change."
+  }
+}
