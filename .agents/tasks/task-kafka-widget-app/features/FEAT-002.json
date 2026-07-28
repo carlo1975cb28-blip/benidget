@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-002",
+  "type": "chore",
+  "description": "Add XcodeGen project.yml and setup script to simplify Xcode project creation. Includes project.yml spec defining both targets (Benidget app and BenidgetWidget extension), their source paths, entitlements, app groups, dependencies, and deployment targets. Also includes a setup.sh script for users to generate the .xcodeproj locally, and an updated README reflecting the simplified workflow.",
+  "status": "in_progress",
+  "steps": [
+    "Create project.yml with XcodeGen spec defining both targets, shared sources, entitlements, app group, and deployment target",
+    "Create setup.sh script that installs xcodegen (if needed) and generates the .xcodeproj",
+    "Update README.md to reflect the simplified setup process (clone, run setup.sh or xcodegen, open .xcodeproj, build)",
+    "Add .xcodeproj to .gitignore since it is generated"
+  ],
+  "acceptance_criteria": [
+    "project.yml correctly defines both the Benidget app target and BenidgetWidget extension target",
+    "Shared sources are compiled into both targets",
+    "App group entitlements are referenced correctly for both targets",
+    "setup.sh installs xcodegen if not present and generates the project",
+    "README.md documents the simplified setup workflow",
+    ".gitignore excludes the generated .xcodeproj directory"
+  ],
+  "verification": [
+    "Verify project.yml is valid YAML syntax",
+    "Verify setup.sh is executable and has correct content",
+    "Verify README.md includes updated setup instructions",
+    "Verify .gitignore includes *.xcodeproj"
+  ],
+  "blocked_reason": null,
+  "findings": null
+}
