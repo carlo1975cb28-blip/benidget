@@ -1,0 +1,13 @@
+# Xcode generated project (regenerate with: xcodegen generate)
+*.xcodeproj/
+
+# Xcode user-specific data
+xcuserdata/
+*.xcworkspace/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# macOS system files
+.DS_Store

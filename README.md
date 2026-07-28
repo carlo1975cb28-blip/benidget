@@ -44,59 +44,46 @@ benidget/
   BenidgetWidget.entitlements           # Widget entitlements
 ```
 
-## Xcode Setup Instructions
+## Quick Start
 
-Since this project uses WidgetKit (which requires Xcode for building), follow these steps to set up the Xcode project:
+This project uses [XcodeGen](https://github.com/yonaskolb/XcodeGen) to generate the Xcode project from a `project.yml` spec. No manual target/entitlement/source configuration is needed.
 
-### Step 1: Create a New Xcode Project
+### Option A: Run the setup script (recommended)
 
-1. Open Xcode 15+
-2. File > New > Project
-3. Select **macOS > App**
-4. Configure:
-   - Product Name: `Benidget`
-   - Team: Your development team
-   - Organization Identifier: `com.benidget`
-   - Interface: SwiftUI
-   - Language: Swift
-   - Minimum Deployment: macOS 14.0
+```bash
+git clone https://github.com/carlo1975cb28-blip/benidget.git
+cd benidget
+./setup.sh
+```
 
-### Step 2: Add the Widget Extension Target
+The script will:
+- Install XcodeGen via Homebrew (if not already installed)
+- Generate `Benidget.xcodeproj` from `project.yml`
+- Print next steps
 
-1. File > New > Target
-2. Select **macOS > Widget Extension**
-3. Configure:
-   - Product Name: `BenidgetWidget`
-   - Uncheck "Include Configuration App Intent" (we use StaticConfiguration)
-   - Activate the scheme when prompted
+Then open the generated project in Xcode, set your development team signing, and build.
 
-### Step 3: Configure App Groups
+### Option B: Run XcodeGen manually
 
-1. Select the **Benidget** app target > Signing & Capabilities
-2. Click "+ Capability" > App Groups
-3. Add: `group.com.benidget.shared`
-4. Repeat for the **BenidgetWidget** target
+If you already have XcodeGen installed:
 
-### Step 4: Add Source Files
+```bash
+git clone https://github.com/carlo1975cb28-blip/benidget.git
+cd benidget
+xcodegen generate
+open Benidget.xcodeproj
+```
 
-1. Delete the auto-generated template files from Xcode
-2. Add the source files from this repository:
-   - Drag `Sources/Shared/` into both targets (check both Benidget and BenidgetWidget as members)
-   - Drag `Benidget/` files into the Benidget app target
-   - Drag `BenidgetWidget/` files into the BenidgetWidget target
-3. Remove the `#if canImport(...)` guards from the files (they are only needed for Linux syntax checking)
+### After opening in Xcode
 
-### Step 5: Set Entitlements
+1. Select your **Development Team** in Signing & Capabilities for both targets:
+   - `Benidget` (the main app)
+   - `BenidgetWidgetExtension` (the widget)
+2. Select the **Benidget** scheme
+3. Build and Run (Cmd+R)
+4. To add the widget to your desktop: Right-click Desktop > Edit Widgets > Search "Kafka Quotes"
 
-1. For the Benidget target, set the entitlements file to `Benidget.entitlements`
-2. For the BenidgetWidget target, set to `BenidgetWidget.entitlements`
-
-### Step 6: Build and Run
-
-1. Select the **Benidget** scheme
-2. Build and Run (Cmd+R)
-3. The settings app will open where you can customize the widget
-4. To add the widget: Right-click Desktop > Edit Widgets > Search "Kafka Quotes"
+> **Note:** The `.xcodeproj` is not checked into version control. It is generated from `project.yml` and can be regenerated at any time by running `xcodegen generate`.
 
 ## Usage
 
