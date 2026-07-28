@@ -91,15 +91,25 @@ struct QuotePreviewView: View {
     private var previewBackground: some View {
         switch settings.backgroundMode {
         case .image:
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color(red: 0.1, green: 0.1, blue: 0.2),
-                    Color(red: 0.2, green: 0.15, blue: 0.3)
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .opacity(settings.backgroundOpacity)
+            if let imageName = settings.selectedImageName,
+               let data = ImageManager.loadImageData(name: imageName),
+               let nsImage = NSImage(data: data) {
+                Image(nsImage: nsImage)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .opacity(settings.backgroundOpacity)
+            } else {
+                // Fallback gradient when no image is available
+                LinearGradient(
+                    gradient: Gradient(colors: [
+                        Color(red: 0.1, green: 0.1, blue: 0.2),
+                        Color(red: 0.2, green: 0.15, blue: 0.3)
+                    ]),
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                .opacity(settings.backgroundOpacity)
+            }
         case .solidColor:
             Color.black.opacity(settings.backgroundOpacity)
         }

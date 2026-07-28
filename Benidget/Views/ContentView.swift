@@ -1,5 +1,6 @@
 #if canImport(SwiftUI) && os(macOS)
 import SwiftUI
+import WidgetKit
 
 /// Main content view providing tabs for widget customization.
 struct ContentView: View {
@@ -27,6 +28,7 @@ struct ContentView: View {
         }
         .onChange(of: settings) { _, newSettings in
             newSettings.save()
+            WidgetCenter.shared.reloadTimelines(ofKind: "BenidgetWidget")
         }
     }
 

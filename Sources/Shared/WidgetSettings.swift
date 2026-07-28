@@ -53,7 +53,7 @@ public enum BackgroundMode: String, Codable, Sendable {
 
 /// Settings model for the Benidget widget.
 /// Stored in UserDefaults via the shared app group so both the app and widget can access them.
-public struct WidgetSettings: Codable, Sendable {
+public struct WidgetSettings: Codable, Sendable, Equatable {
     public var fontStyle: QuoteFontStyle
     public var textColor: QuoteTextColor
     public var fontSize: Double

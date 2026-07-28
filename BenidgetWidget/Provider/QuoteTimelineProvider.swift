@@ -49,8 +49,10 @@ struct QuoteTimelineProvider: TimelineProvider {
                 to: currentDate
             ) ?? currentDate
 
-            // Use a different quote for each entry based on the time
-            let quoteIndex = offset + Int(currentDate.timeIntervalSince1970 / 600)
+            // Use each entry's own time slot for quote selection to avoid collisions
+            // at the 37-quote boundary. Each 10-minute window gets a unique index
+            // derived from its own timestamp rather than a shared base.
+            let quoteIndex = Int(entryDate.timeIntervalSince1970 / 600)
             let quote = KafkaQuotes.quote(at: quoteIndex)
 
             let entry = QuoteEntry(
