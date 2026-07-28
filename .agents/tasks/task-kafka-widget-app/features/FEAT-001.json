@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "feat",
   "description": "Create the complete Xcode project structure for a macOS app with WidgetKit extension, including the main app (for customization UI), widget extension (for desktop widget), shared code (Kafka quotes, settings model), and a Package.swift for syntax validation on Linux.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create Package.swift at the project root that declares all Swift source files for compilation validation (macOS platform, targets for shared code). This enables swift build for syntax checking.",
     "Create Shared/KafkaQuotes.swift with a struct containing at least 30 curated Franz Kafka quotes (from The Metamorphosis, The Trial, aphorisms, letters, diaries). Include a static method to get a random quote and a method to get a quote by index/date-seeded selection.",
@@ -40,5 +40,5 @@
     "Verify TimelineProvider uses 10-minute intervals by checking source"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "All shared code compiles on Linux via swift build. FileManager.containerURL(forSecurityApplicationGroupIdentifier:) is macOS-only, resolved with #if os(macOS) conditional compilation and a Linux fallback. 37 Kafka quotes included (exceeds 30 requirement). Widget uses TimelineReloadPolicy.after with 10-minute refresh. All three widget families (small, medium, large) supported with distinct layouts."
 }
