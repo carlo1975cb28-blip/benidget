@@ -30,8 +30,6 @@ targets:
         GENERATE_INFOPLIST_FILE: true
         CODE_SIGN_ENTITLEMENTS: Benidget.entitlements
         SWIFT_EMIT_LOC_STRINGS: "YES"
-    entitlements:
-      path: Benidget.entitlements
     dependencies:
       - target: BenidgetWidgetExtension
     scheme:
@@ -58,8 +56,6 @@ targets:
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
         INFOPLIST_KEY_CFBundleDisplayName: BenidgetWidget
         INFOPLIST_KEY_NSHumanReadableCopyright: ""
-    entitlements:
-      path: BenidgetWidget.entitlements
     info:
       properties:
         NSExtension:
