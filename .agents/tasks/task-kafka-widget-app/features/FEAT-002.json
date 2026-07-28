@@ -24,5 +24,5 @@
     "Verify .gitignore includes *.xcodeproj"
   ],
   "blocked_reason": null,
-  "findings": "XcodeGen is not available in the Linux sandbox environment. Created project.yml and setup.sh for the user to run on macOS. YAML syntax verified via Python yaml parser. swift build still passes. The .xcodeproj is generated (not committed) so it is excluded via .gitignore."
+  "findings": "XcodeGen is not available in the Linux sandbox environment. Created project.yml and setup.sh for the user to run on macOS. YAML syntax verified via Python yaml parser. swift build still passes. The .xcodeproj is generated (not committed) so it is excluded via .gitignore. BUGFIX: The info block was missing the required 'path' key causing 'Decoding failed at path: Nothing found'. Also removed invalid 'product' key, 'type: group' from sources, and 'INFOPLIST_GENERATION_MODE'. The info block Plist spec requires both path and properties."
 }
