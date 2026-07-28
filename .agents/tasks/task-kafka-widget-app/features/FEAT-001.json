@@ -1,0 +1,44 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Create the complete Xcode project structure for a macOS app with WidgetKit extension, including the main app (for customization UI), widget extension (for desktop widget), shared code (Kafka quotes, settings model), and a Package.swift for syntax validation on Linux.",
+  "status": "in_progress",
+  "steps": [
+    "Create Package.swift at the project root that declares all Swift source files for compilation validation (macOS platform, targets for shared code). This enables swift build for syntax checking.",
+    "Create Shared/KafkaQuotes.swift with a struct containing at least 30 curated Franz Kafka quotes (from The Metamorphosis, The Trial, aphorisms, letters, diaries). Include a static method to get a random quote and a method to get a quote by index/date-seeded selection.",
+    "Create Shared/WidgetSettings.swift with a model that stores user preferences via AppStorage/UserDefaults with an app group identifier. Settings include: selected background image name, font style, text color, quote category preference, widget background color/opacity, whether to show image or solid background.",
+    "Create Shared/ImageManager.swift with utilities for loading images from the app's shared container - supports both bundled assets and user-added images from the app group container directory.",
+    "Create BenidgetWidget/Provider/QuoteTimelineProvider.swift implementing TimelineProvider with 10-minute update intervals. The provider reads current settings, selects a quote, loads the background image, and creates timeline entries.",
+    "Create BenidgetWidget/Views/QuoteWidgetView.swift with SwiftUI views for small, medium, and large widget families. Display the Kafka quote with customizable styling overlaid on the user's chosen background image or color.",
+    "Create BenidgetWidget/BenidgetWidget.swift as the widget configuration entry point using StaticConfiguration (or IntentConfiguration for future customization via intents). Register supported widget families.",
+    "Create BenidgetWidget/BenidgetWidgetBundle.swift as the WidgetBundle entry point.",
+    "Create Benidget/BenidgetApp.swift as the main app entry point with @main attribute.",
+    "Create Benidget/Views/ContentView.swift with the main settings/customization UI - tabs or sections for: selecting/adding background images, previewing widget appearance, choosing text styling (font, color, size), selecting quote update behavior.",
+    "Create Benidget/Views/ImagePickerView.swift with UI for browsing and selecting images from the user's photo library or files, saving them to the shared app group container.",
+    "Create Benidget/Views/QuotePreviewView.swift showing a live preview of how the widget will look with current settings.",
+    "Create Benidget/Views/SettingsView.swift for additional settings like update interval preference, quote filtering, reset to defaults.",
+    "Create Assets.xcassets structure with AppIcon and at least a few bundled default background images (as color sets or placeholder catalog entries).",
+    "Create the Xcode project file (Project.pbxproj) or provide a detailed README with exact Xcode setup instructions since generating pbxproj by hand is fragile. Prefer a clear README.md with setup instructions.",
+    "Create Info.plist files for both the app and widget extension targets with required keys (NSWidgetWantsLocation=false, widget extension point identifier, app group entitlements references).",
+    "Create entitlements files for both targets specifying the shared app group (e.g., group.com.benidget.shared).",
+    "Update README.md with project description, features, setup instructions for Xcode, and usage guide."
+  ],
+  "acceptance_criteria": [
+    "All Swift source files have valid Swift syntax (verified via swift build with Package.swift)",
+    "Project contains at least 30 unique Franz Kafka quotes",
+    "Widget supports small, medium, and large sizes",
+    "Widget updates every 10 minutes via TimelineProvider",
+    "App provides full customization UI for images, colors, fonts",
+    "Shared app group container is used for communication between app and widget",
+    "README.md documents how to open in Xcode and build for macOS",
+    "All files follow Swift naming conventions and SwiftUI best practices"
+  ],
+  "verification": [
+    "Run 'swift build' from project root to verify Swift syntax compiles without errors",
+    "Verify all expected files exist with find command",
+    "Verify KafkaQuotes.swift contains at least 30 quotes by counting",
+    "Verify TimelineProvider uses 10-minute intervals by checking source"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

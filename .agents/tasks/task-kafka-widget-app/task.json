@@ -1,0 +1,7 @@
+{
+  "task_id": "task-kafka-widget-app",
+  "task_description": "Create a complete macOS widget application using Swift/SwiftUI and WidgetKit that displays customizable images and Franz Kafka quotes, updating every 10 minutes. The app includes a main application for customization settings and a widget extension for the desktop widget.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001"],
+  "blocked_reason": null
+}

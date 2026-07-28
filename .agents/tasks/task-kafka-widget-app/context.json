@@ -1,0 +1,26 @@
+{
+  "project_type": "macOS SwiftUI App with WidgetKit Extension",
+  "language": "Swift",
+  "build_system": "Xcode / Swift Package Manager. Project will use .xcodeproj structure with an app target and a widget extension target.",
+  "test_framework": "XCTest (standard Xcode testing)",
+  "build_command": "swift build (for syntax validation on Linux; full build requires Xcode on macOS)",
+  "test_command": "swift build 2>&1 (syntax/type checking only - no runtime tests possible on Linux)",
+  "verification_instructions": "Since this is a macOS WidgetKit app being developed on Linux, verification is limited to: 1) Swift syntax checking via swift build with a Package.swift, 2) File structure completeness check, 3) Ensuring all required files exist and have correct content.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "No setup needed - greenfield project. Swift 6.2.1 is available for syntax checking.",
+  "environment_constraints": "Running on Linux x86_64 - cannot run Xcode, cannot build .app bundles, cannot test WidgetKit. All code must be validated via Swift compiler syntax checking where possible. The app targets macOS 14+ (Sonoma) on Apple Silicon.",
+  "contribution_requirements": "New project - no existing contribution guidelines. Code should follow Swift conventions and Apple's WidgetKit best practices.",
+  "key_patterns": "SwiftUI declarative UI, WidgetKit TimelineProvider pattern, @AppStorage for user preferences, FileManager for custom image loading.",
+  "relevant_files": [
+    "Benidget/BenidgetApp.swift",
+    "Benidget/ContentView.swift",
+    "Benidget/Models/KafkaQuotes.swift",
+    "Benidget/Models/WidgetSettings.swift",
+    "BenidgetWidget/BenidgetWidget.swift",
+    "BenidgetWidget/BenidgetWidgetBundle.swift",
+    "BenidgetWidget/Views/WidgetViews.swift",
+    "BenidgetWidget/Provider/TimelineProvider.swift",
+    "Package.swift"
+  ],
+  "directory_structure": "Benidget/ - main app target (settings UI), BenidgetWidget/ - widget extension target, Shared/ - shared code between app and widget (quotes, models, app group utilities)"
+}
